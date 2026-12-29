@@ -41,20 +41,21 @@ AI coding agents (Antigravity, Claude Code, Cursor, Codex, Windsurf) routinely h
 
 ---
 
-## 1-Minute Chrome Setup
+## 1-Minute Chrome Setup (Zero Repeated Popups!)
 
-DropBridge connects strictly through Chrome's **official** remote debugging interface (never reads cookies from disk). Pick either mode:
+DropBridge connects strictly through Chrome's **official** remote debugging interface (never reads browser cookies from disk) and **works alongside Chrome DevTools MCP & Playwright**. Pick either mode:
 
-### Option A — Chrome 144+ (Recommended, Keeps Signed-In Sessions)
+### Option A — Zero-Prompt Dedicated Publishing Chrome (Recommended for Heavy Workflows)
+Launch an isolated, persistent **DropBridge Publishing Profile** with one command — **zero `"Allow remote debugging?"` popups ever**, keeps your publishing logins across restarts, and leaves your personal Chrome profile completely isolated:
+```bash
+npx -y github:GeoffreyKnobloch/dropbridge-mcp --launch-chrome
+```
+*(Or once published on npm: `npx -y dropbridge-mcp --launch-chrome` — supports `--port 9222`, `--profile-dir <dir>`, `--chrome-path <exe>`.)*
+
+### Option B — Existing Signed-In Chrome 144+ (1 Allow Click Per Session)
 1. Open **`chrome://inspect/#remote-debugging`** in Chrome.
 2. Check **"Allow remote debugging for this browser instance"**.
-3. Click **Allow** once when Chrome prompts on first connection.
-
-### Option B — Any Chromium Browser (Chrome / Edge / Brave)
-Launch your publishing profile with:
-```bash
-chrome --remote-debugging-port=9222
-```
+3. Click **Allow** once when Chrome prompts on first connection — DropBridge holds **one persistent multiplexed WebSocket** with an automatic **25-second keepalive heartbeat**, so Chrome stays connected cleanly across your entire session without re-prompting.
 
 ---
 

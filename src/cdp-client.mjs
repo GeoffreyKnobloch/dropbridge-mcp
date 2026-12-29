@@ -207,16 +207,43 @@ export class CdpSocket {
 }
 
 export class DropBridgeCdpClient {
-  constructor(config) {
+  constructor(config, { keepaliveMs = 25000 } = {}) {
     this.config = config;
+    this.keepaliveMs = Number(keepaliveMs) > 0 ? Number(keepaliveMs) : 0;
     this.targetQueues = new Map();
     this.cachedEndpoint = null;
     this.browserSocket = null;
     this.connectPromise = null;
     this.discoverPromise = null;
+    this.keepaliveTimer = null;
+  }
+
+  stopKeepalive() {
+    if (this.keepaliveTimer) {
+      clearInterval(this.keepaliveTimer);
+      this.keepaliveTimer = null;
+    }
+  }
+
+  startKeepalive(sock) {
+    this.stopKeepalive();
+    if (!this.keepaliveMs || !sock) return;
+    this.keepaliveTimer = setInterval(() => {
+      if (this.browserSocket !== sock || sock.closed || sock.ws?.readyState !== 1) {
+        this.stopKeepalive();
+        return;
+      }
+      sock.send("Browser.getVersion", {}, { timeoutMs: 5000 }).catch(() => {
+        // If heartbeat fails, socket closed; next call will reconnect cleanly
+      });
+    }, this.keepaliveMs);
+    if (typeof this.keepaliveTimer.unref === "function") {
+      this.keepaliveTimer.unref();
+    }
   }
 
   async close() {
+    this.stopKeepalive();
     if (this.browserSocket) {
       this.browserSocket.close();
       this.browserSocket = null;
@@ -234,6 +261,7 @@ export class DropBridgeCdpClient {
       return this.connectPromise;
     }
     this.connectPromise = (async () => {
+      this.stopKeepalive();
       if (this.browserSocket) {
         this.browserSocket.close();
         this.browserSocket = null;
@@ -241,6 +269,7 @@ export class DropBridgeCdpClient {
       const sock = new CdpSocket(wsUrl, { timeoutMs: connectTimeoutMs });
       await sock.connect();
       this.browserSocket = sock;
+      this.startKeepalive(sock);
       return sock;
     })();
     try {

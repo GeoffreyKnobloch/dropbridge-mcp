@@ -18,5 +18,13 @@ export {
   isMimeCompatibleWithExtension
 } from "./media-probe.mjs";
 export { DropBridgeCdpClient, DropBridgeCdpError, CdpSocket, readDevToolsActivePort } from "./cdp-client.mjs";
+export {
+  DEFAULT_DEBUG_PORT,
+  getDefaultProfileDir,
+  getChromeBinaryCandidates,
+  findChromeExecutable,
+  buildLaunchChromeArgs,
+  launchPublishingChrome
+} from "./chrome-launcher.mjs";
 export { createDropBridgeTools } from "./tools.mjs";
 export { createStdioMcpServer } from "./mcp-transport.mjs";
