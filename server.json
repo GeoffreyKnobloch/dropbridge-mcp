@@ -1,0 +1,48 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.GeoffreyKnobloch/dropbridge-mcp",
+  "title": "DropBridge MCP by Neant TV",
+  "description": "Zero-dep, sandbox-jailed MCP server for browser file uploads & file-chooser intercept over CDP.",
+  "version": "1.0.0",
+  "websiteUrl": "https://neant.tv",
+  "repository": {
+    "url": "https://github.com/GeoffreyKnobloch/dropbridge-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/GeoffreyKnobloch/dropbridge-mcp/main/assets/logo.svg",
+      "mimeType": "image/svg+xml"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "dropbridge-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "DROPBRIDGE_ALLOWED_ROOTS",
+          "description": "Comma or semicolon-separated local asset directories DropBridge is allowed to read.",
+          "isRequired": true,
+          "isSecret": false
+        },
+        {
+          "name": "DROPBRIDGE_ALLOWED_ORIGINS",
+          "description": "Optional comma-separated destination origins or *.domain.com allowlist.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "DROPBRIDGE_AUDIT_LOG",
+          "description": "Optional path for append-only JSONL SHA-256 upload audit records.",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}
