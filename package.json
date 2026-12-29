@@ -12,7 +12,7 @@
   "homepage": "https://github.com/GeoffreyKnobloch/dropbridge-mcp#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/GeoffreyKnobloch/dropbridge-mcp.git"
+    "url": "git+https://github.com/GeoffreyKnobloch/dropbridge-mcp.git"
   },
   "bugs": {
     "url": "https://github.com/GeoffreyKnobloch/dropbridge-mcp/issues"
