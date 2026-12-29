@@ -63,14 +63,14 @@ npx -y github:GeoffreyKnobloch/dropbridge-mcp --launch-chrome
 
 ### Antigravity / Claude Code / Cursor / Codex (`mcp_config.json`)
 
-Install directly from GitHub (works immediately) or npm:
+Works immediately with **zero npm registry dependency** — pick either the ultra-fast direct release tarball (no `git` required) or GitHub shorthand:
 
 ```json
 {
   "mcpServers": {
     "dropbridge": {
       "command": "npx",
-      "args": ["-y", "github:GeoffreyKnobloch/dropbridge-mcp"],
+      "args": ["-y", "https://github.com/GeoffreyKnobloch/dropbridge-mcp/releases/latest/download/dropbridge-mcp.tgz"],
       "env": {
         "DROPBRIDGE_ALLOWED_ROOTS": "/absolute/path/to/your/brand-assets",
         "DROPBRIDGE_AUDIT_LOG": "/absolute/path/to/dropbridge-audit.jsonl"
@@ -79,6 +79,8 @@ Install directly from GitHub (works immediately) or npm:
   }
 }
 ```
+
+Or via GitHub shorthand (`npx -y github:GeoffreyKnobloch/dropbridge-mcp`) or public Docker/OCI image (`ghcr.io/geoffreyknobloch/dropbridge-mcp:latest`).
 
 ### Add the Agent Skill (`skills.sh`)
 
