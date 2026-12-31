@@ -1,0 +1,53 @@
+{
+  "manifest_version": "0.3",
+  "name": "dropbridge-mcp",
+  "display_name": "DropBridge MCP by Neant TV",
+  "version": "1.1.1",
+  "description": "Zero-dependency, sandbox-jailed MCP server for reliable AI browser file uploads, native file-chooser interception, and HTML5 drag-and-drop over official CDP.",
+  "author": {
+    "name": "Neant TV",
+    "url": "https://neant.tv"
+  },
+  "homepage": "https://neant.tv/tools/dropbridge-mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/GeoffreyKnobloch/dropbridge-mcp.git"
+  },
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/dropbridge-mcp.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/bin/dropbridge-mcp.mjs"
+      ],
+      "env": {
+        "DROPBRIDGE_ALLOWED_ROOTS": "${user_config.allowed_roots}"
+      }
+    }
+  },
+  "user_config": {
+    "allowed_roots": {
+      "type": "directory",
+      "title": "Allowlisted asset folder",
+      "description": "Local directory containing media, covers, screenshots, or release files DropBridge is allowed to upload.",
+      "required": true
+    }
+  },
+  "tools": [
+    { "name": "dropbridge_status", "description": "Inspect Chrome CDP connectivity, open tabs, and active security policy." },
+    { "name": "dropbridge_list_assets", "description": "Browse allowlisted local assets with probed pixel dimensions, aspect ratio, and MIME." },
+    { "name": "dropbridge_verify_asset", "description": "Validate a local asset against portal pixel/aspect/byte specs and SHA-256." },
+    { "name": "dropbridge_inspect_page", "description": "Scan a live Chrome tab (including Shadow DOM) for file inputs and upload buttons." },
+    { "name": "dropbridge_upload_input", "description": "Upload allowlisted files into a static or hidden file input via CDP DOM.setFileInputFiles." },
+    { "name": "dropbridge_click_and_upload", "description": "Intercept native OS file chooser via CDP Page.setInterceptFileChooserDialog on custom upload buttons." },
+    { "name": "dropbridge_drag_drop", "description": "Dispatch HTML5 DataTransfer drag-and-drop events for pure JS dropzones." },
+    { "name": "dropbridge_page_action", "description": "Open tabs, click Save/Crop/Publish buttons, verify rendered images, or take screenshots." }
+  ],
+  "compatibility": {
+    "runtimes": {
+      "node": ">=22"
+    }
+  }
+}

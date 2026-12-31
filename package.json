@@ -1,7 +1,7 @@
 {
   "name": "dropbridge-mcp",
   "mcpName": "io.github.GeoffreyKnobloch/dropbridge-mcp",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "DropBridge MCP by Neant TV — Zero-dependency, sandbox-jailed MCP server for reliable browser file uploads, native file-chooser interception & drag-and-drop over official CDP (works alongside Chrome DevTools MCP & Playwright).",
   "type": "module",
   "license": "MIT",
@@ -9,7 +9,7 @@
     "name": "Neant TV",
     "url": "https://neant.tv"
   },
-  "homepage": "https://github.com/GeoffreyKnobloch/dropbridge-mcp#readme",
+  "homepage": "https://neant.tv/tools/dropbridge-mcp",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/GeoffreyKnobloch/dropbridge-mcp.git"
@@ -53,6 +53,7 @@
     "bin/",
     "src/",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "manifest.json"
   ]
 }

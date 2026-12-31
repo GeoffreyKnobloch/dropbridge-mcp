@@ -19,7 +19,7 @@
 
 ---
 
-> Built by **[Neant TV](https://neant.tv)** while automating real-world cover, header, thumbnail, and screenshot uploads across **YouTube Studio** (Shadow DOM), **Note.com** (native file chooser), **GameJolt** (Vue cropper), **GX.games** (React), **Y8**, and **IndieDB** (Dropzone.js) — zero OS file-picker popups, zero re-logins.
+> Built by **[Neant TV](https://neant.tv)** · **[Official Docs & Setup](https://neant.tv/tools/dropbridge-mcp)** · **[All Neant Corp Open-Source Tools](https://neant.tv/tools)** while automating real-world cover, header, thumbnail, and screenshot uploads across **YouTube Studio** (Shadow DOM), **Note.com** (native file chooser), **GameJolt** (Vue cropper), **GX.games** (React), **Y8**, and **IndieDB** (Dropzone.js) — zero OS file-picker popups, zero re-logins.
 
 ---
 
