@@ -1,14 +1,15 @@
 <p align="center">
-  <img src="./assets/social-preview-1280x640.png" alt="DropBridge MCP by Neant TV — Zero-dependency, sandbox-jailed browser file uploads over official CDP" width="100%" />
+  <img src="./assets/social-preview-1280x640.png" alt="DropBridge MCP by Neant TV: Zero-dependency, sandbox-jailed browser file uploads over official CDP" width="100%" />
 </p>
 
-<h1 align="center">DropBridge MCP — by <a href="https://neant.tv">Neant TV</a></h1>
+<h1 align="center">DropBridge MCP by <a href="https://neant.tv">Neant TV</a></h1>
 
 <p align="center">
   <strong>Zero-dependency, sandbox-jailed MCP server for reliable AI browser file uploads, native file-chooser interception, and HTML5 drag-and-drop over official Chrome DevTools Protocol (CDP).</strong>
 </p>
 
 <p align="center">
+  <a href="https://www.npmjs.com/package/dropbridge-mcp"><img src="https://img.shields.io/npm/v/dropbridge-mcp" alt="npm" /></a>
   <a href="https://github.com/GeoffreyKnobloch/dropbridge-mcp/actions/workflows/ci.yml"><img src="https://github.com/GeoffreyKnobloch/dropbridge-mcp/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-FFD700.svg" alt="MIT License" /></a>
   <img src="https://img.shields.io/badge/dependencies-0-10B981.svg" alt="Zero Dependencies" />
@@ -20,7 +21,7 @@
 
 ---
 
-> Built by **[Neant TV](https://neant.tv)** · **[Official Docs & Setup](https://neant.tv/tools/dropbridge-mcp)** · **[All Neant Corp Open-Source Tools](https://neant.tv/tools)** while automating real-world cover, header, thumbnail, and screenshot uploads across **YouTube Studio** (Shadow DOM), **Note.com** (native file chooser), **GameJolt** (Vue cropper), **GX.games** (React), **Y8**, and **IndieDB** (Dropzone.js) — zero OS file-picker popups, zero re-logins.
+> Built by **[Neant TV](https://neant.tv)** · **[Official Docs & Setup](https://neant.tv/tools/dropbridge-mcp)** · **[npm Package](https://www.npmjs.com/package/dropbridge-mcp)** · **[All Neant Corp Open-Source Tools](https://neant.tv/tools)** while automating real-world cover, header, thumbnail, and screenshot uploads across **YouTube Studio** (Shadow DOM), **Note.com** (native file chooser), **GameJolt** (Vue cropper), **GX.games** (React), **Y8**, and **IndieDB** (Dropzone.js), with zero OS file-picker popups and zero re-logins.
 
 ---
 
@@ -47,32 +48,36 @@ AI coding agents (Antigravity, Claude Code, Cursor, Codex, Windsurf) routinely h
 
 DropBridge connects strictly through Chrome's **official** remote debugging interface (never reads browser cookies from disk) and **works alongside Chrome DevTools MCP & Playwright**. Pick either mode:
 
-### Option A — Zero-Prompt Dedicated Publishing Chrome (Recommended for Heavy Workflows)
-Launch an isolated, persistent **DropBridge Publishing Profile** with one command — **zero `"Allow remote debugging?"` popups ever**, keeps your publishing logins across restarts, and leaves your personal Chrome profile completely isolated:
+### Option A: Zero-Prompt Dedicated Publishing Chrome (Recommended for Heavy Workflows)
+Launch an isolated, persistent **DropBridge Publishing Profile** with one command, with **zero `"Allow remote debugging?"` popups ever**. It keeps your publishing logins across restarts and leaves your personal Chrome profile completely isolated:
 ```bash
-npx -y github:GeoffreyKnobloch/dropbridge-mcp --launch-chrome
+npx -y dropbridge-mcp --launch-chrome
 ```
-*(Or once published on npm: `npx -y dropbridge-mcp --launch-chrome` — supports `--port 9222`, `--profile-dir <dir>`, `--chrome-path <exe>`.)*
+*(Supports `--port 9222`, `--profile-dir <dir>`, `--chrome-path <exe>`.)*
 
-### Option B — Existing Signed-In Chrome 144+ (1 Allow Click Per Session)
+### Option B: Existing Signed-In Chrome 144+ (1 Allow Click Per Session)
 1. Open **`chrome://inspect/#remote-debugging`** in Chrome.
 2. Check **"Allow remote debugging for this browser instance"**.
-3. Click **Allow** once when Chrome prompts on first connection — DropBridge holds **one persistent multiplexed WebSocket** with an automatic **25-second keepalive heartbeat**, so Chrome stays connected cleanly across your entire session without re-prompting.
+3. Click **Allow** once when Chrome prompts on first connection. DropBridge holds **one persistent multiplexed WebSocket** with an automatic **25-second keepalive heartbeat**, so Chrome stays connected cleanly across your entire session without re-prompting.
 
 ---
 
 ## Quick Start (MCP Clients)
 
-### Antigravity / Claude Code / Cursor / Codex (`mcp_config.json`)
+Run DropBridge directly from npm (Node.js 22+, zero runtime dependencies):
 
-Works immediately with **zero npm registry dependency** — pick either the ultra-fast direct release tarball (no `git` required) or GitHub shorthand:
+```bash
+npx -y dropbridge-mcp --roots /absolute/path/to/your/brand-assets
+```
+
+### Antigravity / Claude Code / Cursor / Codex (`mcp_config.json`)
 
 ```json
 {
   "mcpServers": {
     "dropbridge": {
       "command": "npx",
-      "args": ["-y", "https://github.com/GeoffreyKnobloch/dropbridge-mcp/releases/latest/download/dropbridge-mcp.tgz"],
+      "args": ["-y", "dropbridge-mcp"],
       "env": {
         "DROPBRIDGE_ALLOWED_ROOTS": "/absolute/path/to/your/brand-assets",
         "DROPBRIDGE_AUDIT_LOG": "/absolute/path/to/dropbridge-audit.jsonl"
@@ -82,7 +87,12 @@ Works immediately with **zero npm registry dependency** — pick either the ultr
 }
 ```
 
-Or via GitHub shorthand (`npx -y github:GeoffreyKnobloch/dropbridge-mcp`) or public Docker/OCI image (`ghcr.io/geoffreyknobloch/dropbridge-mcp:latest`).
+### Other Install Options (`.mcpb`, GitHub, Docker)
+
+- **Desktop MCP Bundle (`.mcpb`)**: Download [`dropbridge-mcp.mcpb`](https://github.com/GeoffreyKnobloch/dropbridge-mcp/releases/latest/download/dropbridge-mcp.mcpb) from the [latest GitHub release](https://github.com/GeoffreyKnobloch/dropbridge-mcp/releases/latest) for 1-click installation in compatible desktop clients.
+- **GitHub / Direct Tarball**: `npx -y github:GeoffreyKnobloch/dropbridge-mcp` or `https://github.com/GeoffreyKnobloch/dropbridge-mcp/releases/latest/download/dropbridge-mcp.tgz`.
+- **Docker / OCI**: `ghcr.io/geoffreyknobloch/dropbridge-mcp:latest`.
+- **Official Docs**: [neant.tv/tools/dropbridge-mcp](https://neant.tv/tools/dropbridge-mcp).
 
 ### Add the Agent Skill (`skills.sh`)
 
@@ -125,8 +135,8 @@ View the [DropBridge MCP listing on Glama](https://glama.ai/mcp/servers/Geoffrey
 | `DROPBRIDGE_ACTIVE_PORT_FILE` | `--active-port-file` | *(auto-discovered)* | Override Chrome `DevToolsActivePort` path. |
 | `DROPBRIDGE_AUTO_DISCOVER` | `--no-auto-discover` | `true` | Auto-discover Chrome/Edge/Brave `DevToolsActivePort`. |
 | `DROPBRIDGE_MAX_FILE_BYTES` | `--max-mb` | `104857600` (100 MiB) | Max single file size for CDP `DOM.setFileInputFiles`. |
-| `DROPBRIDGE_DRAG_DROP_MAX_BYTES` | — | `26214400` (25 MiB) | Max total in-memory payload for HTML5 `DataTransfer` drop. |
-| `DROPBRIDGE_VERIFY_MAGIC_BYTES` | — | `true` | Enforce binary header signature matching against extension. |
+| `DROPBRIDGE_DRAG_DROP_MAX_BYTES` | *(env only)* | `26214400` (25 MiB) | Max total in-memory payload for HTML5 `DataTransfer` drop. |
+| `DROPBRIDGE_VERIFY_MAGIC_BYTES` | *(env only)* | `true` | Enforce binary header signature matching against extension. |
 | `DROPBRIDGE_AUDIT_LOG` | `--audit-log` | *(disabled)* | File path for append-only JSONL SHA-256 upload audit records. |
 
 ---
@@ -139,7 +149,7 @@ Need multi-portal auto-crop spec packs (Google Play, App Store Connect, YouTube 
 
 ## Built By
 
-**[Neant TV](https://neant.tv)** — *One Application. Everything. Everywhere.* Cross-device PC ↔ Smartphone ↔ Smart TV media bridge, Watch Together, and instant zero-install browser 3D games ([Car Soccer 3D](https://neant.tv/game/soccer-pro)).
+**[Neant TV](https://neant.tv)**: *One Application. Everything. Everywhere.* Cross-device PC ↔ Smartphone ↔ Smart TV media bridge, Watch Together, and instant zero-install browser 3D games ([Car Soccer 3D](https://neant.tv/game/soccer-pro)).
 
 ## License
 

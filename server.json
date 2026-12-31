@@ -3,7 +3,7 @@
   "name": "io.github.GeoffreyKnobloch/dropbridge-mcp",
   "title": "DropBridge MCP by Neant TV",
   "description": "Zero-dep, sandbox-jailed MCP server for browser file uploads & file-chooser intercept over CDP.",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "websiteUrl": "https://neant.tv/tools/dropbridge-mcp",
   "repository": {
     "url": "https://github.com/GeoffreyKnobloch/dropbridge-mcp",
@@ -16,6 +16,38 @@
     }
   ],
   "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "dropbridge-mcp",
+      "version": "1.1.1",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "DROPBRIDGE_ALLOWED_ROOTS",
+          "description": "Comma or semicolon-separated allowlisted local asset directories.",
+          "format": "filepath",
+          "isRequired": true,
+          "isSecret": false
+        },
+        {
+          "name": "DROPBRIDGE_ALLOWED_ORIGINS",
+          "description": "Optional comma-separated destination origins or wildcard domains (e.g. *.gamejolt.com,studio.youtube.com).",
+          "format": "string",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "DROPBRIDGE_AUDIT_LOG",
+          "description": "Optional file path for append-only JSONL SHA-256 upload audit records.",
+          "format": "filepath",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    },
     {
       "registryType": "mcpb",
       "identifier": "https://github.com/GeoffreyKnobloch/dropbridge-mcp/releases/download/v1.1.1/dropbridge-mcp.mcpb",
