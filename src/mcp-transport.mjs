@@ -90,6 +90,7 @@ export function createStdioMcpServer({ name, version = "1.0.0", instructions = "
             tools: Array.from(toolMap.values()).map((t) => {
               const def = {
                 name: t.name,
+                ...(t.title ? { title: t.title } : {}),
                 description: t.description,
                 inputSchema: t.inputSchema || { type: "object", properties: {} }
               };

@@ -129,9 +129,10 @@ export function createDropBridgeTools(config, { cdpClient = null } = {}) {
   return [
     {
       name: "dropbridge_status",
+      title: "Inspect DropBridge Policy & Open Chrome Tabs",
       description:
         "Inspect DropBridge MCP security policy, allowlisted asset roots, and live Chrome remote-debugging tabs. Call this first to discover open tabs and confirm Chrome connectivity.",
-      annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+      annotations: { title: "Inspect DropBridge Policy & Open Chrome Tabs", readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
       inputSchema: { type: "object", properties: {} },
       handler: async () => {
         const policy = {
@@ -173,9 +174,10 @@ export function createDropBridgeTools(config, { cdpClient = null } = {}) {
 
     {
       name: "dropbridge_list_assets",
+      title: "List Allowlisted Local Media & Release Assets",
       description:
         "Browse uploadable files inside DropBridge's allowlisted roots with exact pixel dimensions, aspect ratio, file size, and verified magic-byte MIME type.",
-      annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+      annotations: { title: "List Allowlisted Local Media & Release Assets", readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
       inputSchema: {
         type: "object",
         properties: {
@@ -214,9 +216,10 @@ export function createDropBridgeTools(config, { cdpClient = null } = {}) {
 
     {
       name: "dropbridge_verify_asset",
+      title: "Verify Local Asset Dimensions, MIME & SHA-256",
       description:
         "Validate a local allowlisted asset against portal specs (exact/min/max pixel dimensions, aspect ratio, max byte size, MIME, magic bytes, and SHA-256) before uploading.",
-      annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+      annotations: { title: "Verify Local Asset Dimensions, MIME & SHA-256", readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
       inputSchema: {
         type: "object",
         required: ["filePath"],
@@ -242,9 +245,10 @@ export function createDropBridgeTools(config, { cdpClient = null } = {}) {
 
     {
       name: "dropbridge_inspect_page",
+      title: "Inspect Chrome Tab for File Inputs & Upload Buttons",
       description:
         "Scan a Chrome tab (including open Shadow DOM) for all <input type='file'> elements, custom upload buttons, dropzones, and Save/Publish actions so you know the exact selector to target.",
-      annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
+      annotations: { title: "Inspect Chrome Tab for File Inputs & Upload Buttons", readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
       inputSchema: {
         type: "object",
         properties: {
@@ -336,9 +340,10 @@ export function createDropBridgeTools(config, { cdpClient = null } = {}) {
 
     {
       name: "dropbridge_upload_input",
+      title: "Upload Allowlisted Files into a Page File Input",
       description:
-        "Securely drop one or more allowlisted files directly into an <input type='file'> element via official CDP DOM.setFileInputFiles (works even on hidden inputs behind custom UI buttons).",
-      annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },
+        "Attach one or more allowlisted local files directly to an existing <input type='file'> element via CDP DOM.setFileInputFiles (works on hidden inputs too). Call after dropbridge_status and dropbridge_inspect_page when the page exposes a real <input type='file'>; use dropbridge_click_and_upload when a button triggers an OS file picker with no exposed input, or dropbridge_drag_drop for JS-only DataTransfer dropzones. Enforces canonical realpath jailing (DROPBRIDGE_ALLOWED_ROOTS), magic-byte MIME verification, optional origin allowlist, and optional spec pixel/size/ratio checks BEFORE touching Chrome, returning an error (NOT_FILE_INPUT, ORIGIN_NOT_ALLOWED, or spec failures) if any check fails. Dispatches input/change events, appends an optional SHA-256 JSONL audit entry when DROPBRIDGE_AUDIT_LOG is set, and returns { ok, method, targetId, pageUrl, selector, attachedFiles, assets }.",
+      annotations: { title: "Upload Allowlisted Files into a Page File Input", readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
       inputSchema: {
         type: "object",
         properties: {
@@ -427,9 +432,10 @@ export function createDropBridgeTools(config, { cdpClient = null } = {}) {
 
     {
       name: "dropbridge_click_and_upload",
+      title: "Click Upload Button & Intercept Native File Chooser",
       description:
         "Intercept Chrome's native file chooser via official CDP Page.setInterceptFileChooserDialog, click a custom upload button (trusted click), and supply the allowlisted file(s) with zero OS file picker popup.",
-      annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },
+      annotations: { title: "Click Upload Button & Intercept Native File Chooser", readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
       inputSchema: {
         type: "object",
         properties: {
@@ -528,9 +534,10 @@ export function createDropBridgeTools(config, { cdpClient = null } = {}) {
 
     {
       name: "dropbridge_drag_drop",
+      title: "Drag & Drop Allowlisted Files onto a JS Dropzone",
       description:
         "Simulate a full HTML5 DataTransfer dragenter -> dragover -> drop onto a custom JS dropzone element (for React/Vue/Svelte drop targets without a backing <input type='file'>).",
-      annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },
+      annotations: { title: "Drag & Drop Allowlisted Files onto a JS Dropzone", readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
       inputSchema: {
         type: "object",
         required: ["selector"],
@@ -635,9 +642,10 @@ export function createDropBridgeTools(config, { cdpClient = null } = {}) {
 
     {
       name: "dropbridge_page_action",
+      title: "Run Companion Tab Action (Open, Click, Verify Images, Screenshot)",
       description:
-        "Companion browser action: open a new tab ('open_tab'), navigate/click Save/Apply/Crop/Publish ('click'), inspect visible preview images ('verify_images'), or capture a live verification screenshot ('screenshot').",
-      annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },
+        "Run a non-upload companion browser action after calling dropbridge_status (pass targetId or tabUrlMatch). Do NOT use action='click' for file-upload triggers (use dropbridge_click_and_upload) or selector discovery (use dropbridge_inspect_page). Actions: 'open_tab' opens an allowlisted http(s) URL in a new Chrome tab and returns { ok, action, targetId, url }; 'click' performs one immediate trusted CDP click on a Save/Apply/Crop/Publish control without waiting for navigation (fails if no visible element matches selector/textMatch) and returns { ok, action, targetId, pageUrl, clicked }; 'verify_images' inspects up to 30 visible <img> elements (>16x16px) and returns { ok, action, targetId, url, title, visibleImages }; 'screenshot' brings the tab to front and returns { ok, action, targetId, pageUrl } plus an inline JPEG image (quality 80).",
+      annotations: { title: "Run Companion Tab Action (Open, Click, Verify Images, Screenshot)", readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
       inputSchema: {
         type: "object",
         required: ["action"],
@@ -645,15 +653,14 @@ export function createDropBridgeTools(config, { cdpClient = null } = {}) {
           action: {
             type: "string",
             enum: ["open_tab", "click", "verify_images", "screenshot"],
-            description: "'open_tab' opens a URL in Chrome; 'click' presses Save/Confirm/Crop; 'verify_images' inspects visible <img> elements; 'screenshot' captures a JPEG verification image."
+            description: "'open_tab' opens a URL in Chrome; 'click' presses Save/Confirm/Crop; 'verify_images' inspects visible <img> elements; 'screenshot' captures an inline JPEG verification image."
           },
-          url: { type: "string", description: "Target HTTPS URL (required for action='open_tab')." },
+          url: { type: "string", description: "Target http(s) URL (required for action='open_tab')." },
           targetId: { type: "string", description: "Chrome tab targetId from dropbridge_status." },
           tabUrlMatch: { type: "string", description: "Substring matching the tab URL or title." },
           selector: { type: "string", description: "CSS selector (for action='click')." },
           textMatch: { type: "string", description: "Visible text/aria-label substring (for action='click', e.g. 'Save', 'Publish Changes')." },
-          index: { type: "integer", description: "Zero-based match index (default 0)." },
-          savePath: { type: "string", description: "Optional output path inside an allowed root or temp dir for screenshot debugging." }
+          index: { type: "integer", description: "Zero-based match index (default 0)." }
         }
       },
       handler: async (args) => {
