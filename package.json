@@ -31,7 +31,7 @@
     "neant-tv"
   ],
   "bin": {
-    "dropbridge-mcp": "./bin/dropbridge-mcp.mjs"
+    "dropbridge-mcp": "bin/dropbridge-mcp.mjs"
   },
   "main": "./src/index.mjs",
   "exports": {
