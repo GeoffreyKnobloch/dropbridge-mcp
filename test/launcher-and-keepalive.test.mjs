@@ -120,8 +120,10 @@ test("persistent browser_ws client sends keepalive heartbeats and cleans up time
     await new Promise((r) => setTimeout(r, 180));
     assert.ok(versionCalls >= 2, `Expected keepalive heartbeats, got ${versionCalls} Browser.getVersion calls`);
     await cdp.close();
+    // Allow any already-in-flight loopback TCP frame to drain before snapshotting
+    await new Promise((r) => setTimeout(r, 40));
     const countAfterClose = versionCalls;
-    await new Promise((r) => setTimeout(r, 120));
+    await new Promise((r) => setTimeout(r, 160));
     assert.equal(versionCalls, countAfterClose, "Keepalive timer must stop after close()");
   } finally {
     await cdp.close();
