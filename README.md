@@ -14,6 +14,7 @@
   <img src="https://img.shields.io/badge/dependencies-0-10B981.svg" alt="Zero Dependencies" />
   <img src="https://img.shields.io/badge/node-%3E%3D22-339933.svg" alt="Node.js 22+" />
   <a href="https://neant.tv"><img src="https://img.shields.io/badge/built%20by-Neant%20TV-070709.svg" alt="Built by Neant TV" /></a>
+  <a href="https://glama.ai/mcp/servers/GeoffreyKnobloch/dropbridge-mcp"><img src="https://glama.ai/mcp/servers/GeoffreyKnobloch/dropbridge-mcp/badges/score.svg" alt="GeoffreyKnobloch/dropbridge-mcp MCP server on Glama" height="20" /></a>
   <a href="https://mcpservers.org/servers/geoffreyknobloch/dropbridge-mcp"><img src="https://mcpservers.org/badge.svg" alt="Listed on mcpservers.org" height="20" /></a>
 </p>
 
@@ -88,6 +89,13 @@ Or via GitHub shorthand (`npx -y github:GeoffreyKnobloch/dropbridge-mcp`) or pub
 ```bash
 npx skills add GeoffreyKnobloch/dropbridge-mcp
 ```
+
+### Try & Inspect on Glama
+
+View the [DropBridge MCP listing on Glama](https://glama.ai/mcp/servers/GeoffreyKnobloch/dropbridge-mcp) to:
+
+- browse the server's 8 tools and check its quality score
+- test the server online using [MCP Inspector](https://glama.ai/mcp/inspector)
 
 ---
 
