@@ -39,6 +39,8 @@
       "Upload a verified local image into the open web portal using DropBridge"
     ],
     "brandColor": "#070709",
+    "composerIcon": "./assets/logo.svg",
+    "logo": "./assets/logo.svg",
     "screenshots": [
       "./assets/social-preview-1280x640.png"
     ]
