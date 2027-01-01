@@ -7,6 +7,8 @@
     "url": "https://github.com/GeoffreyKnobloch"
   },
   "homepage": "https://neant.tv/tools/dropbridge-mcp",
+  "documentationUrl": "https://neant.tv/tools/dropbridge-mcp",
+  "icon": "./assets/logo.svg",
   "repository": "https://github.com/GeoffreyKnobloch/dropbridge-mcp",
   "license": "MIT",
   "keywords": [
