@@ -1,9 +1,9 @@
 {
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "dropbridge",
-  "displayName": "DropBridge",
+  "displayName": "DropBridge by NEANT TV",
   "version": "1.1.1",
-  "description": "Verify and upload allowlisted local images, videos, covers, and release builds into live signed-in Chrome tabs over official CDP without OS file-picker dialogs.",
+  "description": "Sandbox-jailed browser file uploader by NEANT TV: verify and drop allowlisted local images, videos, covers, and builds into signed-in Chrome tabs over official CDP.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Check DropBridge Chrome CDP status and list my allowlisted local asset roots",
@@ -19,6 +19,7 @@
   "repository": "https://github.com/GeoffreyKnobloch/dropbridge-mcp",
   "license": "MIT",
   "keywords": [
+    "neant-tv",
     "cdp",
     "chrome",
     "file-upload",
