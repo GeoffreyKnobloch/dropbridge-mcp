@@ -19,6 +19,12 @@
   <a href="https://mcpservers.org/servers/geoffreyknobloch/dropbridge-mcp"><img src="https://mcpservers.org/badge.svg" alt="Listed on mcpservers.org" height="20" /></a>
 </p>
 
+<div align="center">
+
+[![HOL Guard](https://hol.org/api/registry/badges/plugin?slug=io.github.geoffreyknobloch%2Fdropbridge-mcp&metric=release&format=svg)](https://hol.org/registry/plugins/io.github.geoffreyknobloch%2Fdropbridge-mcp?utm_source=hol_marketplace&utm_medium=plugins_badge&utm_campaign=plugins&utm_content=io.github.geoffreyknobloch%2Fdropbridge-mcp)
+
+</div>
+
 ---
 
 > Built by **[Neant TV](https://neant.tv)** · **[Official Docs & Setup](https://neant.tv/tools/dropbridge-mcp)** · **[npm Package](https://www.npmjs.com/package/dropbridge-mcp)** · **[All Neant Corp Open-Source Tools](https://neant.tv/tools)** while automating real-world cover, header, thumbnail, and screenshot uploads across **YouTube Studio** (Shadow DOM), **Note.com** (native file chooser), **GameJolt** (Vue cropper), **GX.games** (React), **Y8**, and **IndieDB** (Dropzone.js), with zero OS file-picker popups and zero re-logins.
