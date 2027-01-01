@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "dropbridge": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/bin/dropbridge-mcp.mjs"
+      ],
+      "env": {
+        "DROPBRIDGE_ALLOWED_ROOTS": "${DROPBRIDGE_ALLOWED_ROOTS}",
+        "DROPBRIDGE_AUDIT_LOG": "${PLUGIN_DATA}/dropbridge-audit.jsonl"
+      },
+      "variables": [
+        {
+          "name": "DROPBRIDGE_ALLOWED_ROOTS",
+          "title": "Allowed Local Asset Folders",
+          "description": "Comma-separated absolute paths of local directories DropBridge is permitted to verify and upload into Chrome tabs.",
+          "link": "https://neant.tv/tools/dropbridge-mcp"
+        }
+      ]
+    }
+  }
+}

@@ -70,6 +70,12 @@ Run DropBridge directly from npm (Node.js 22+, zero runtime dependencies):
 npx -y dropbridge-mcp --roots /absolute/path/to/your/brand-assets
 ```
 
+### Google Antigravity Plugin (1-Command Install)
+
+```bash
+agy plugin install https://github.com/GeoffreyKnobloch/dropbridge-mcp
+```
+
 ### Antigravity / Claude Code / Cursor / Codex (`mcp_config.json`)
 
 ```json

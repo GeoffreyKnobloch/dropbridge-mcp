@@ -1,0 +1,29 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "dropbridge",
+  "displayName": "DropBridge",
+  "version": "1.1.1",
+  "description": "Verify and upload allowlisted local images, videos, covers, and release builds into live signed-in Chrome tabs over official CDP without OS file-picker dialogs.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Check DropBridge Chrome CDP status and list my allowlisted local asset roots",
+    "Inspect file upload inputs and dropzones on the active Chrome tab with DropBridge",
+    "Verify a local cover image's dimensions and upload it into the open web portal"
+  ],
+  "author": {
+    "name": "NEANT TV",
+    "email": "contact@neant.tv",
+    "url": "https://neant.tv"
+  },
+  "homepage": "https://neant.tv/tools/dropbridge-mcp",
+  "repository": "https://github.com/GeoffreyKnobloch/dropbridge-mcp",
+  "license": "MIT",
+  "keywords": [
+    "cdp",
+    "chrome",
+    "file-upload",
+    "browser-automation",
+    "drag-and-drop",
+    "media"
+  ]
+}
