@@ -17,6 +17,7 @@
   <a href="https://neant.tv"><img src="https://img.shields.io/badge/built%20by-Neant%20TV-070709.svg" alt="Built by Neant TV" /></a>
   <a href="https://glama.ai/mcp/servers/GeoffreyKnobloch/dropbridge-mcp"><img src="https://glama.ai/mcp/servers/GeoffreyKnobloch/dropbridge-mcp/badges/score.svg" alt="GeoffreyKnobloch/dropbridge-mcp MCP server on Glama" height="20" /></a>
   <a href="https://mcpservers.org/servers/geoffreyknobloch/dropbridge-mcp"><img src="https://mcpservers.org/badge.svg" alt="Listed on mcpservers.org" height="20" /></a>
+  <a href="https://www.tensorblock.co/mcp/servers/github-geoffreyknobloch-dropbridge-mcp-a1cdda7e"><img src="https://mcp-index.tensorblock.co/v1/servers/github-geoffreyknobloch-dropbridge-mcp-a1cdda7e/badge.svg" alt="Indexed on TensorBlock MCP Index" /></a>
 </p>
 
 <div align="center">
